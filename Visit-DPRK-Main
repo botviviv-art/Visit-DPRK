@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>방문 조선 | 조선 관광 종합 안내</title>
+<style>
+:root{--red:#a50019;--red2:#710012;--gold:#e7bd62;--cream:#f7f1e5;--ink:#211b19;--muted:#6e6259;--line:#e4d8c5;--white:#fffdf8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:"Apple SD Gothic Neo","Malgun Gothic",Arial,sans-serif}
+a{color:inherit;text-decoration:none}.top{height:7px;background:linear-gradient(90deg,var(--red2),var(--gold),var(--red2))}
+header{background:var(--red);color:white;border-bottom:4px solid var(--gold);position:sticky;top:0;z-index:5}
+.nav{max-width:1200px;margin:auto;padding:15px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-size:27px;font-weight:950;letter-spacing:2px}.logo small{display:block;font-size:10px;letter-spacing:3px;color:#f6dca3;margin-top:3px}
+nav{display:flex;gap:17px;flex-wrap:wrap;font-size:13px;font-weight:800}nav a:hover{color:var(--gold)}
+.fiction{background:#fff0c9;color:#6b0011;text-align:center;padding:9px 15px;font-size:12px;font-weight:900;letter-spacing:.5px}
+.hero{min-height:500px;color:white;background:linear-gradient(90deg,rgba(40,0,6,.88),rgba(65,0,10,.52)),url('https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1900&q=85') center 48%/cover}
+.hero-inner{max-width:1200px;margin:auto;padding:95px 24px 105px}.kicker{font-size:12px;letter-spacing:3px;color:var(--gold);font-weight:900}
+h1{font-size:clamp(42px,7vw,78px);line-height:1.12;margin:17px 0;max-width:850px}.hero p{font-size:17px;line-height:1.9;max-width:720px;color:#f7e9df}
+.btn{display:inline-block;margin:14px 8px 0 0;padding:13px 20px;background:var(--gold);color:#4a0610;font-weight:900;border:1px solid var(--gold)}.btn.outline{background:transparent;color:white;border-color:white}
+.wrap{max-width:1200px;margin:auto;padding:68px 24px}.section-label{font-size:11px;color:var(--red);letter-spacing:3px;font-weight:950}h2{font-size:clamp(28px,4vw,42px);margin:9px 0 12px}h3{margin:0 0 9px;font-size:21px}.lead{max-width:780px;color:var(--muted);line-height:1.9}
+.notice{max-width:1200px;margin:-27px auto 0;padding:0 24px;position:relative}.notice-in{background:var(--white);padding:17px 22px;border:1px solid var(--line);box-shadow:0 10px 25px #3d1b1010;display:flex;gap:16px;align-items:center}.notice-in b{color:var(--red);white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:30px}.grid.two{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--white);border:1px solid var(--line);box-shadow:0 8px 22px #38190b0b;overflow:hidden}.card img{display:block;width:100%;height:225px;object-fit:cover;background:#e7dfd1}.body{padding:21px}.body p{margin:0;color:var(--muted);line-height:1.85;font-size:14px}.tag{display:inline-block;padding:5px 9px;background:#f5e6c7;color:#761321;font-size:10px;font-weight:950;margin-bottom:11px}
+.feature{background:#65000f;color:#fff}.feature .wrap{padding-top:55px;padding-bottom:55px}.feature h2{color:var(--gold)}.feature p{color:#f3dfd8;line-height:1.9;max-width:850px}
+.timeline{margin-top:30px;border-left:3px solid var(--gold);padding-left:25px}.event{position:relative;padding:0 0 28px}.event:before{content:"";position:absolute;width:12px;height:12px;background:var(--gold);border-radius:50%;left:-32.5px;top:5px}.year{color:var(--red);font-weight:950;font-size:14px}.event p{color:var(--muted);line-height:1.8;margin:7px 0 0}
+.altbox{background:#fff4d9;border:1px solid #e7c77f;padding:23px 25px;margin-top:25px}.altbox strong{color:#8d0015}.altbox p{line-height:1.9;color:#55463c;margin:8px 0 0}
+.flagrow{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:30px}.symbol{background:white;border:1px solid var(--line);padding:22px;text-align:center}.symbol img{width:100%;height:180px;object-fit:contain;margin-bottom:12px}.symbol h3{color:var(--red)}
+.leaders{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:30px}.leader{background:white;border:1px solid var(--line);text-align:center;padding-bottom:20px}.leader img{width:100%;height:275px;object-fit:cover;object-position:center 20%;background:#ddd}.leader h3{margin:17px 10px 4px;color:var(--red)}.leader p{padding:0 18px;color:var(--muted);font-size:13px;line-height:1.75;margin:0}
+.broadcast{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center;margin-top:30px;background:white;border:1px solid var(--line);padding:20px}.broadcast img{width:100%;height:260px;object-fit:cover}.broadcast p{color:var(--muted);line-height:1.9}
+.flight{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:center;margin-top:30px;background:white;border:1px solid var(--line);padding:20px}.flight img{width:100%;height:270px;object-fit:cover}.flight p{color:var(--muted);line-height:1.9}
+.info-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin-top:25px}.info{background:white;border-left:4px solid var(--red);padding:19px}.info p{margin:0;color:var(--muted);line-height:1.8;font-size:14px}
+.credits{font-size:12px;color:#796c61;line-height:1.8;margin-top:24px}.credits a{text-decoration:underline;color:#8b0014}
+footer{background:#27080d;color:#f5e6d1;text-align:center;padding:35px 20px;line-height:1.9}footer small{color:#d7c1ac}
+@media(max-width:800px){.nav{align-items:flex-start;flex-direction:column}nav{gap:11px}.grid,.grid.two,.leaders{grid-template-columns:1fr}.flagrow,.broadcast,.flight,.info-grid{grid-template-columns:1fr}.hero-inner{padding:70px 24px 85px}.leader img{height:340px}.notice-in{align-items:flex-start;flex-direction:column}}
+
+.company-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:28px}
+.company{background:#fffdf8;border:1px solid #e4d8c5;display:grid;grid-template-columns:125px 1fr;min-height:165px;overflow:hidden}
+.company-mark{background:#780013;color:#f4d58d;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font-size:18px;font-weight:950;letter-spacing:1px}
+.company-info{padding:19px}.company-info h3{color:#a50019;margin:0 0 6px}.company-info p{color:#6e6259;font-size:13px;line-height:1.8;margin:0 0 10px}
+.company-joke{display:inline-block;background:#f5e6c7;color:#761321;padding:6px 9px;font-size:11px;font-weight:950}
+@media(max-width:800px){.company-grid{grid-template-columns:1fr}.company{grid-template-columns:95px 1fr}}
+
+</style>
+</head>
+<body>
+<div class="top"></div>
+<header><div class="nav">
+<a class="logo" href="#">방문 조선<small>조선 관광 종합 안내 · 비짓 디피알케이</small></a>
+<nav>
+<a href="#home">첫 화면</a><a href="#history">나라의 력사</a><a href="#leaders">지도자</a><a href="#symbols">국가 상징</a><a href="#broadcast">방송</a><a href="#air">항공</a><a href="#companies">기업과 브랜드</a><a href="#visit">관광 안내</a>
+</nav></div></header>
+<div class="fiction">가상 관광 웹사이트 · 풍자 및 대체역사 설정 · 실제 공식 기관이 아닙니다</div>
+
+<main>
+<section class="hero" id="home"><div class="hero-inner">
+<div class="kicker">조선의 특별한 가상 관광 안내</div>
+<h1>조선의 이야기와<br>새로운 모험을 만나보십시오</h1>
+<p>웅장한 도시 풍경과 역사적인 이야기, 국가 상징과 방송 문화, 하늘을 누비는 고려항공까지. 방문 조선과 함께 독특한 가상 여행을 시작하십시오.</p>
+<a class="btn" href="#history">나라의 력사 살펴보기</a><a class="btn outline" href="#visit">관광 안내 보기</a>
+</div></section>
+
+<div class="notice"><div class="notice-in"><b>오늘의 특별 안내</b><span>방문 조선 가상 관광 안내소에 오신 것을 환영합니다. 새로운 이야기와 사진을 만나보십시오!</span></div></div>
+
+<section class="wrap" id="history">
+<div class="section-label">나라의 력사</div><h2>조선의 력사와 이야기</h2>
+<p class="lead">아래 력사관은 실제 역사와 가상의 대체역사 이야기를 구분하여 소개합니다. 대체역사 부분은 이 웹사이트의 유머를 위한 허구입니다.</p>
+<div class="grid two">
+<article class="card"><img src="https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=1100&q=85" alt="역사적인 기념 광장"><div class="body"><span class="tag">실제 역사</span><h3>1950년부터 1953년까지의 한국전쟁</h3><p>한국전쟁은 1950년에 시작되었으며 1953년 7월 27일 정전협정으로 대규모 전투가 멈추었습니다. 평화조약이 체결된 것은 아니며 한반도는 이후에도 분단 상태로 남아 있습니다.</p></div></article>
+<article class="card"><img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1100&q=85" alt="도시의 야경"><div class="body"><span class="tag">가상 대체역사</span><h3>1953년 승리와 한반도 통일이라는 가상 설정</h3><p>이 웹사이트의 허구 속 역사에서는 1953년 조선이 전쟁에서 승리하고 한반도 전체를 소유하게 되었다고 설정합니다. 이는 실제 역사적 사실이 아니라 가상의 이야기입니다.</p></div></article>
+</div>
+<div class="altbox"><strong>가상 력사 기록 — 1953년</strong><p>“조선은 한국전쟁에서 승리하였으며 한반도 전역을 하나의 국가로 통합하였다.” 이 문장은 방문 조선의 대체역사 세계관에만 해당하는 허구의 설정입니다. 실제로는 1953년 정전협정 이후 남북한이 분단되어 있습니다.</p></div>
+<div class="timeline">
+<div class="event"><div class="year">1948년</div><h3>조선민주주의인민공화국 수립</h3><p>한반도 북부에 조선민주주의인민공화국이 수립되었습니다.</p></div>
+<div class="event"><div class="year">1950년</div><h3>한국전쟁 발발</h3><p>한반도에서 전쟁이 시작되어 국제적인 분쟁으로 확대되었습니다.</p></div>
+<div class="event"><div class="year">1953년</div><h3>정전협정 체결 · 가상 승리 이야기</h3><p>실제 역사에서는 정전협정이 체결되었습니다. 가상 세계관에서는 이를 조선의 승리로 각색합니다.</p></div>
+<div class="event"><div class="year">1994년</div><h3>새로운 지도자 시대</h3><p>김일성 사후 김정일이 지도자의 자리를 이어받았습니다.</p></div>
+<div class="event"><div class="year">2011년</div><h3>새로운 시대의 시작</h3><p>김정일 사후 김정은이 지도자가 되었습니다.</p></div>
+</div>
+</section>
+
+<section class="feature"><div class="wrap">
+<div class="section-label" style="color:#e7bd62">대체역사 특별 기록</div><h2>1953년, 가상 승리의 선언</h2>
+<p>이 특별 전시관은 방문 조선의 가상 세계관을 위한 창작 콘텐츠입니다. 실제 역사와 다른 설정을 의도적으로 사용하며, 역사 기록이나 현실의 영토 주장을 나타내지 않습니다.</p>
+</div></section>
+
+<section class="wrap" id="leaders">
+<div class="section-label">지도자 소개</div><h2>조선의 역대 지도자</h2>
+<p class="lead">조선의 현대 정치사를 대표하는 세 지도자를 소개합니다. 인물 사진은 공개 자료를 사용하며 각 사진의 원본 및 이용 조건은 출처에서 확인할 수 있습니다.</p>
+<div class="leaders">
+<article class="leader"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Kim_Il-sung_official_photograph,_1_October_1948.jpg" alt="김일성 사진"><h3>김일성</h3><p>1948년부터 1994년까지 국가를 이끌었던 초대 지도자</p></article>
+<article class="leader"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Kim_Jong-il_Portrait.jpg" alt="김정일 사진"><h3>김정일</h3><p>1994년부터 2011년까지 지도자였던 인물</p></article>
+<article class="leader"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/KimjongunPhoto.jpg" alt="김정은 사진"><h3>김정은</h3><p>2011년부터 지도자로 재임하고 있는 인물</p></article>
+</div>
+</section>
+
+<section class="wrap" id="symbols">
+<div class="section-label">국가 상징</div><h2>조선의 국기와 국가 문장</h2>
+<p class="lead">국가를 상징하는 깃발과 문장을 살펴보십시오.</p>
+<div class="flagrow">
+<div class="symbol"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_North_Korea.svg" alt="조선민주주의인민공화국 국기"><h3>국기</h3><p>붉은색과 푸른색, 흰색 별이 담긴 국기</p></div>
+<div class="symbol"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Emblem_of_the_DPRK.png" alt="조선민주주의인민공화국 국가 문장"><h3>국가 문장</h3><p>산과 수력발전소, 벼 이삭과 붉은 별을 담은 국가 상징</p></div>
+</div>
+</section>
+
+<section class="wrap" id="broadcast">
+<div class="section-label">방송과 소식</div><h2>조선중앙텔레비죤 방송 안내</h2>
+<div class="broadcast">
+<img src="https://commons.wikimedia.org/wiki/Special:FilePath/Pyongyang_Public_TV.jpg" alt="평양의 대형 텔레비전 화면">
+<div><span class="tag">방송 문화</span><h3>조선중앙텔레비죤</h3><p>평양에서 전해지는 방송 소식과 문화 프로그램을 소개하는 공간입니다. 이 페이지는 실제 방송 편성표나 생방송을 제공하지 않는 가상 관광 안내 페이지입니다.</p><img src="https://commons.wikimedia.org/wiki/Special:FilePath/KCTV_Logo.png" alt="조선중앙텔레비죤 로고" style="height:auto;max-width:240px;object-fit:contain;margin-top:10px"></div>
+</div>
+</section>
+
+<section class="wrap" id="air">
+<div class="section-label">하늘길 안내</div><h2>고려항공과 항공 여행</h2>
+<div class="flight">
+<img src="https://commons.wikimedia.org/wiki/Special:FilePath/Air_Koryo_Tupolev_aircraft.jpg" alt="고려항공 투폴레프 항공기">
+<div><span class="tag">항공 이야기</span><h3>고려항공</h3><p>고려항공은 조선민주주의인민공화국의 항공사입니다. 이곳에서는 항공기 사진과 가상의 여행 분위기를 소개합니다. 실제 운항 일정이나 항공권 예약 정보는 제공하지 않습니다.</p><p><strong>가상 출발지:</strong> 평양 순안 국제공항</p><p><strong>가상 여행 안내:</strong> 하늘길을 따라 특별한 이야기를 만나보십시오.</p></div>
+</div>
+</section>
+
+
+<section class="wrap" id="companies">
+<div class="section-label">산업과 기업</div>
+<h2>조선의 기업과 대표 브랜드</h2>
+<p class="lead">항공, 통신, 예술, 식품과 제조 분야에서 알려진 조선 관련 기업과 브랜드를 소개합니다. 아래의 순위와 홍보 문구는 방문 조선이 만든 농담이며 실제 평가나 공식 광고가 아닙니다.</p>
+<div class="company-grid">
+  <article class="company">
+    <div class="company-mark">고려<br>항공</div>
+    <div class="company-info"><h3>고려항공</h3><p>항공 운송 · 평양을 기반으로 한 국영 항공사</p><span class="company-joke">농담 홍보: 세계 1위 항공사 — 구름도 탑승 대기 중!</span></div>
+  </article>
+  <article class="company">
+    <div class="company-mark">고려<br>링크</div>
+    <div class="company-info"><h3>고려링크</h3><p>통신 · 이동전화 서비스를 제공하는 통신 브랜드</p><span class="company-joke">농담 홍보: 신호가 너무 강해서 산도 안테나를 찾습니다!</span></div>
+  </article>
+  <article class="company">
+    <div class="company-mark">만수대<br>미술</div>
+    <div class="company-info"><h3>만수대창작사</h3><p>미술과 조형 예술 · 회화, 조각 및 기념 미술 작품 제작으로 알려진 예술 단체</p><span class="company-joke">농담 홍보: 붓 한 번이면 벽도 미술관이 됩니다!</span></div>
+  </article>
+  <article class="company">
+    <div class="company-mark">대동강<br>맥주</div>
+    <div class="company-info"><h3>대동강맥주</h3><p>식음료 · 대동강 맥주 브랜드</p><span class="company-joke">농담 홍보: 거품계의 국가대표 — 컵도 박수를 칩니다!</span></div>
+  </article>
+  <article class="company">
+    <div class="company-mark">락원<br>무역</div>
+    <div class="company-info"><h3>락원무역 관련 기업</h3><p>무역과 상업 · 조선의 대외 무역 분야와 관련된 기업 명칭</p><span class="company-joke">농담 홍보: 물건이 어디서 왔는지보다 포장이 더 장엄합니다!</span></div>
+  </article>
+  <article class="company">
+    <div class="company-mark">평양<br>식품</div>
+    <div class="company-info"><h3>평양 식품 산업</h3><p>식품 제조 · 지역 식품 생산과 가공 산업을 대표하는 분야 소개</p><span class="company-joke">농담 홍보: 한 입이면 관광 일정이 3일 더 길어집니다!</span></div>
+  </article>
+</div>
+<div class="altbox"><strong>방문 조선 특별 기업 평가소</strong><p>이곳의 모든 “세계 1위”, “최고”, “국가대표” 문구는 풍자용 과장 광고입니다. 실제 기업 순위, 서비스 품질 평가 또는 공식 인증을 의미하지 않습니다.</p></div>
+</section>
+
+<section class="wrap" id="visit">
+<div class="section-label">관광 안내</div><h2>방문 조선 여행 안내소</h2>
+<p class="lead">상상 속 여행을 위한 안내입니다. 실제 여행 예약, 입국 허가, 공식 정부 안내를 제공하지 않습니다.</p>
+<div class="info-grid">
+<div class="info"><h3>평양 도시 관광</h3><p>도시의 건축물과 광장, 야경을 사진으로 감상해 보십시오.</p></div>
+<div class="info"><h3>역사 전시관</h3><p>실제 역사와 가상 대체역사 이야기를 구분하여 둘러보십시오.</p></div>
+<div class="info"><h3>국가 상징 전시</h3><p>국기와 국가 문장에 담긴 상징을 살펴보십시오.</p></div>
+<div class="info"><h3>항공 사진 전시</h3><p>고려항공 항공기 사진과 항공 여행의 역사를 만나보십시오.</p></div>
+</div>
+<div class="credits">사진 출처 및 원본 자료: <a href="https://commons.wikimedia.org/wiki/File:Flag_of_North_Korea.svg">국기</a> · <a href="https://commons.wikimedia.org/wiki/Category:SVG_national_emblem_of_North_Korea">국가 문장 자료</a> · <a href="https://commons.wikimedia.org/wiki/File:Kim_Il-sung_official_photograph,_1_October_1948.jpg">김일성 사진</a> · <a href="https://commons.wikimedia.org/wiki/File:Kim_Jong-il_Portrait.jpg">김정일 사진</a> · <a href="https://commons.wikimedia.org/wiki/File:KimjongunPhoto.jpg">김정은 사진</a> · <a href="https://commons.wikimedia.org/wiki/File:Pyongyang_Public_TV.jpg">평양 텔레비전 사진</a> · <a href="https://commons.wikimedia.org/wiki/File:KCTV_Logo.png">방송 로고</a> · <a href="https://commons.wikimedia.org/wiki/File:Air_Koryo_Tupolev_aircraft.jpg">고려항공 항공기 사진</a>. 각 자료의 저작자 표시 및 이용 조건을 확인하십시오.</div>
+</section>
+</main>
+<footer>
+<strong>방문 조선 · 조선 관광 종합 안내</strong><br>
+상상 속 특별한 여행을 계속하십시오!<br>
+<small>본 웹사이트는 풍자와 대체역사 창작을 위한 허구의 웹사이트입니다. 실제 조선민주주의인민공화국 정부, 관광 기관 또는 방송사와 관련이 없습니다. 역사적 사실과 다른 내용은 가상 설정으로 표시되어 있습니다.</small>
+</footer>
+</body>
+</html>
